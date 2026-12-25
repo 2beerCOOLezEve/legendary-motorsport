@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEGENDARY MOTORSPORT | San Andreas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="lm-header">
+    <div class="lm-header-inner">
+      <div class="lm-logo">
+        <div class="lm-title">LEGENDARY<span>MOTORSPORT</span></div>
+        <div class="lm-sub">ЭЛИТНЫЙ АВТОСАЛОН ЛОС-САНТОСА | SAN ANDREAS</div>
+      </div>
+
+      <div class="lm-wallet">
+        <div>
+          <div class="bank-tag">MAZE BANK | СЧЁТ</div>
+          <div class="bank-sum" id="balance">$10000</div>
+        </div>
+        <button class="add-cash-btn" onclick="addCash(1000)">+ $1k</button>
+      </div>
+    </div>
+    <nav class="lm-nav">
+      <div class="lm-nav-inner">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-shop" onclick="switchTab('shop')">КАТАЛОГ АВТО</button>
+          <button class="tab-btn" id="tab-garage" onclick="switchTab('garage')">МОЙ ГАРАЖ (<span id="garage-count">0</span>)</button>
+        </div>
+        <div class="filters">
+          <button class="flt-btn active" onclick="setClassFilter('ALL', this)">ВСЕ</button>
+          <button class="flt-btn" onclick="setClassFilter('SUPER', this)">СУПЕРКАРЫ</button>
+          <button class="flt-btn" onclick="setClassFilter('SPORTS', this)">СПОРТКАРЫ</button>
+          <button class="flt-btn" onclick="setClassFilter('MUSCLE', this)">МАСЛКАРЫ</button>
+          <select id="sort-select" class="sort-select" onchange="renderCars()">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="speed">По скорости</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="lm-main">
+    <div class="cars-grid" id="cars-grid"></div>
+  </main>
+  <div class="modal-bg" id="car-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modal-content"></div>
+  </div>
+  <script src="cars.js"></script>
+  <script src="app.js"></script>
+  <script src="heists.js"></script>
+  <script src="races.js"></script>
+  <script src="wanted.js"></script>
+</body>
+</html>
